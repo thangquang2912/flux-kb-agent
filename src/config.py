@@ -15,7 +15,7 @@ class Config:
 
     api_key: str = ""
     gemini_store_name: str = "flux-kb-store"
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash"
     max_articles: int = 40
     docs_dir: Path = Path("docs")
     chunk_max_tokens: int = 400
@@ -61,7 +61,7 @@ def load_config(env_path: Path | None = None) -> Config:
 
     api_key = (os.getenv("API_KEY") or os.getenv("GEMINI_API_KEY") or "").strip()
     gemini_store_name = (os.getenv("GEMINI_STORE_NAME") or "flux-kb-store").strip()
-    gemini_model = (os.getenv("GEMINI_MODEL") or "gemini-2.5-flash").strip()
+    gemini_model = (os.getenv("GEMINI_MODEL") or "gemini-3.5-flash").strip()
     max_articles = _parse_int_env("MAX_ARTICLES", 40)
     docs_dir = Path((os.getenv("DOCS_DIR") or "docs").strip())
     chunk_max_tokens = _parse_int_env("CHUNK_MAX_TOKENS", 400)

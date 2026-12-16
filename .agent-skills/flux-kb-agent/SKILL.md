@@ -71,7 +71,7 @@ Every variable below must be documented in `.env.sample` with safe placeholder v
 | `API_KEY` | Required (or `GEMINI_API_KEY`) | Primary API key env var so `docker run -e API_KEY=...` works out of the box. |
 | `GEMINI_API_KEY` | Fallback if `API_KEY` unset | Standard Google GenAI SDK environment variable. |
 | `GEMINI_STORE_NAME` | `flux-kb-store` | Display name (or full `fileSearchStores/...` resource name) of the target store. |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Generative model used in `ask_bot.py` sanity checks. |
+| `GEMINI_MODEL` | `gemini-3.5-flash` | Generative model used in `ask_bot.py` sanity checks. |
 | `MAX_ARTICLES` | `40` | Target minimum/cap of published articles to fetch (must stay `>= 30`). |
 | `DOCS_DIR` | `docs` | Local output directory for generated `<slug>.md` files. |
 | `CHUNK_MAX_TOKENS` | `400` | `white_space_config.max_tokens_per_chunk` passed to Gemini File Search upload. |
