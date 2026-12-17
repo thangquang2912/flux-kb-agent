@@ -81,7 +81,7 @@ def _get_json_with_retry(
             response.raise_for_status()
             payload = response.json()
             if not isinstance(payload, dict):
-                raise ValueError(f"Expected JSON object from {url}, got {type(payload).__name__}")
+                raise TypeError(f"Expected JSON object from {url}, got {type(payload).__name__}")
             return payload
         except requests.RequestException as exc:
             last_error = exc
@@ -171,7 +171,7 @@ def fetch_articles(
             detail_payload = _get_json_with_retry(active_session, detail_url)
             article_dict = detail_payload.get("article")
             if not isinstance(article_dict, dict):
-                raise RuntimeError(f"Missing 'article' payload for required ID {req_id}")
+                raise TypeError(f"Missing 'article' payload for required ID {req_id}")
             req_article = _parse_article(article_dict)
             if req_article is None:
                 raise RuntimeError(f"Required article {req_id} is draft or has an empty body")

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from src.uploader import SyncResult
 
@@ -16,7 +16,7 @@ def format_run_summary(
     timestamp_utc: str | None = None,
 ) -> str:
     """Render a deterministic plain-text summary for stdout logs and GCS run artifacts."""
-    ts = timestamp_utc or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ts = timestamp_utc or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     lines = [
         "=== flux-kb-agent sync summary ===",
         f"timestamp_utc: {ts}",
